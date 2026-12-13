@@ -222,6 +222,12 @@
     <string name="sheets_tile_size_subtitle">Jak velké jsou dlaždice v každé řadě</string>
     <string name="sheets_clock_title">Hodiny</string>
     <string name="sheets_clock_subtitle">Čas v horním rohu</string>
+    <string name="sheets_mark_title">Logo</string>
+    <string name="sheets_mark_subtitle">Pohovka a název v horním rohu</string>
+    <string name="sheets_row_titles_title">Názvy řad</string>
+    <string name="sheets_row_titles_subtitle">Názvy nad řadami na domovské obrazovce</string>
+    <string name="sheets_round_apps_title">Kulaté ikony</string>
+    <string name="sheets_round_apps_subtitle">Aplikace na domovské obrazovce jako kruhy</string>
     <string name="sheets_holiday_title">Sváteční loga</string>
     <string name="sheets_holiday_subtitle">Pohovka se pár dní v roce převlékne, třeba na Halloween a Vánoce</string>
     <string name="sheets_holiday_off_subtitle">Režim Grinch. Pohovka zůstane celý rok obyčejná</string>

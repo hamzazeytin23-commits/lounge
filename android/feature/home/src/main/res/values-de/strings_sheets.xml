@@ -202,6 +202,12 @@
     <string name="sheets_tile_size_subtitle">Wie groß die Kacheln in den Reihen sind</string>
     <string name="sheets_clock_title">Uhr</string>
     <string name="sheets_clock_subtitle">Die Uhrzeit oben in der Ecke</string>
+    <string name="sheets_mark_title">Logo</string>
+    <string name="sheets_mark_subtitle">Das Sofa und der Name oben in der Ecke</string>
+    <string name="sheets_row_titles_title">Zeilentitel</string>
+    <string name="sheets_row_titles_subtitle">Die Namen über den Zeilen der Startseite</string>
+    <string name="sheets_round_apps_title">Runde App-Symbole</string>
+    <string name="sheets_round_apps_subtitle">Apps auf der Startseite als Kreise</string>
     <string name="sheets_holiday_title">Feiertagslogos</string>
     <string name="sheets_holiday_subtitle">Das Sofa verkleidet sich an ein paar Tagen im Jahr, etwa zu Halloween und Weihnachten</string>
     <string name="sheets_holiday_off_subtitle">Grinch-Modus. Das Sofa bleibt das ganze Jahr schlicht</string>

@@ -207,6 +207,12 @@
     <string name="sheets_tile_size_subtitle">Her sıradaki kutucukların büyüklüğü</string>
     <string name="sheets_clock_title">Saat</string>
     <string name="sheets_clock_subtitle">Üst köşedeki saat</string>
+    <string name="sheets_mark_title">Logo</string>
+    <string name="sheets_mark_subtitle">Sol üst köşedeki koltuk ve ad</string>
+    <string name="sheets_row_titles_title">Sıra başlıkları</string>
+    <string name="sheets_row_titles_subtitle">Ana ekran sıralarının üstündeki adlar</string>
+    <string name="sheets_round_apps_title">Yuvarlak uygulama simgeleri</string>
+    <string name="sheets_round_apps_subtitle">Ana ekrandaki uygulamalar daire olur</string>
     <string name="sheets_holiday_title">Özel gün logoları</string>
     <string name="sheets_holiday_subtitle">Kanepe, Cadılar Bayramı ve Noel gibi yılın birkaç gününde süslenir</string>
     <string name="sheets_holiday_off_subtitle">Grinch modu. Kanepe bütün yıl sade kalır</string>

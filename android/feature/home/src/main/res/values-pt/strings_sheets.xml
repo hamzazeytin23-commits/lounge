@@ -212,6 +212,12 @@
     <string name="sheets_tile_size_subtitle">O tamanho dos cartões de cada fileira</string>
     <string name="sheets_clock_title">Relógio</string>
     <string name="sheets_clock_subtitle">A hora no canto superior</string>
+    <string name="sheets_mark_title">Logotipo</string>
+    <string name="sheets_mark_subtitle">O sofá e o nome no canto superior</string>
+    <string name="sheets_row_titles_title">Títulos das linhas</string>
+    <string name="sheets_row_titles_subtitle">Os nomes acima das linhas do início</string>
+    <string name="sheets_round_apps_title">Ícones redondos</string>
+    <string name="sheets_round_apps_subtitle">Apps do início em círculos</string>
     <string name="sheets_holiday_title">Logos comemorativos</string>
     <string name="sheets_holiday_subtitle">O sofá se enfeita em alguns dias do ano, como o Halloween e o Natal</string>
     <string name="sheets_holiday_off_subtitle">Modo Grinch. O sofá fica como está o ano todo</string>

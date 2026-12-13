@@ -267,6 +267,12 @@
     <string name="sheets_tile_size_subtitle">How large the tiles in each row are</string>
     <string name="sheets_clock_title">Clock</string>
     <string name="sheets_clock_subtitle">The time in the top corner</string>
+    <string name="sheets_mark_title">Logo</string>
+    <string name="sheets_mark_subtitle">The sofa and name in the top corner</string>
+    <string name="sheets_row_titles_title">Row titles</string>
+    <string name="sheets_row_titles_subtitle">The names over the home rows</string>
+    <string name="sheets_round_apps_title">Round app icons</string>
+    <string name="sheets_round_apps_subtitle">Apps in the home rows as circles</string>
     <!-- A switch under Look: on a holiday the sofa in the top bar wears something for the day. -->
     <string name="sheets_holiday_title">Holiday logos</string>
     <string name="sheets_holiday_subtitle">The sofa dresses up for a few days of the year, such as Halloween and Christmas</string>

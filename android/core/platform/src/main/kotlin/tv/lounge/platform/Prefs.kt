@@ -84,6 +84,12 @@ class Prefs(private val context: Context) {
         val showClock: Boolean = true,
         /** Whether the mark dresses for a holiday on its day. */
         val holidayMarks: Boolean = true,
+        /** Whether the mark and its name show at the start of the top bar. */
+        val showMark: Boolean = true,
+        /** Whether each home row has its title over it. */
+        val showRowTitles: Boolean = true,
+        /** Whether the apps in the home's rows are drawn as circles. */
+        val roundApps: Boolean = false,
         val holdTime: HoldTime = HoldTime.Normal,
         val textSize: TextSize = TextSize.Normal,
         /** Whether each row's tiles are drawn a size up. */
@@ -132,6 +138,9 @@ class Prefs(private val context: Context) {
             showStage = p[SHOW_STAGE] ?: true,
             showClock = p[SHOW_CLOCK] ?: true,
             holidayMarks = p[HOLIDAY_MARKS] ?: true,
+            showMark = p[SHOW_MARK] ?: true,
+            showRowTitles = p[SHOW_ROW_TITLES] ?: true,
+            roundApps = p[ROUND_APPS] ?: false,
             holdTime = named(p[HOLD_TIME], HoldTime.Normal),
             textSize = named(p[TEXT_SIZE], TextSize.Normal),
             largeTiles = p[LARGE_TILES] ?: false,
@@ -254,6 +263,9 @@ class Prefs(private val context: Context) {
 
     suspend fun setShowStage(on: Boolean) { context.dataStore.edit { it[SHOW_STAGE] = on } }
     suspend fun setShowClock(on: Boolean) { context.dataStore.edit { it[SHOW_CLOCK] = on } }
+    suspend fun setShowMark(on: Boolean) { context.dataStore.edit { it[SHOW_MARK] = on } }
+    suspend fun setShowRowTitles(on: Boolean) { context.dataStore.edit { it[SHOW_ROW_TITLES] = on } }
+    suspend fun setRoundApps(on: Boolean) { context.dataStore.edit { it[ROUND_APPS] = on } }
     suspend fun setHolidayMarks(on: Boolean) { context.dataStore.edit { it[HOLIDAY_MARKS] = on } }
     suspend fun setHoldTime(time: HoldTime) { context.dataStore.edit { it[HOLD_TIME] = time.name } }
     suspend fun setTextSize(size: TextSize) { context.dataStore.edit { it[TEXT_SIZE] = size.name } }
@@ -453,6 +465,9 @@ class Prefs(private val context: Context) {
         private val SHOW_STAGE = booleanPreferencesKey(KEY_SHOW_STAGE)
         private val SHOW_CLOCK = booleanPreferencesKey(KEY_SHOW_CLOCK)
         private val HOLIDAY_MARKS = booleanPreferencesKey(KEY_HOLIDAY_MARKS)
+        private val SHOW_MARK = booleanPreferencesKey("show_mark")
+        private val SHOW_ROW_TITLES = booleanPreferencesKey("show_row_titles")
+        private val ROUND_APPS = booleanPreferencesKey("round_apps")
         private val HOLD_TIME = stringPreferencesKey(KEY_HOLD_TIME)
         private val TEXT_SIZE = stringPreferencesKey(KEY_TEXT_SIZE)
         private val LARGE_TILES = booleanPreferencesKey(KEY_LARGE_TILES)

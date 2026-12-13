@@ -202,6 +202,12 @@
     <string name="sheets_tile_size_subtitle">Gaano kalaki ang mga tile sa bawat hilera</string>
     <string name="sheets_clock_title">Orasan</string>
     <string name="sheets_clock_subtitle">Ang oras sa itaas na sulok</string>
+    <string name="sheets_mark_title">Logo</string>
+    <string name="sheets_mark_subtitle">Ang sofa at pangalan sa itaas na sulok</string>
+    <string name="sheets_row_titles_title">Mga pamagat ng hanay</string>
+    <string name="sheets_row_titles_subtitle">Ang mga pangalan sa ibabaw ng mga hanay sa home</string>
+    <string name="sheets_round_apps_title">Bilog na icon ng app</string>
+    <string name="sheets_round_apps_subtitle">Mga app sa home bilang bilog</string>
     <string name="sheets_holiday_title">Mga logo sa holiday</string>
     <string name="sheets_holiday_subtitle">Nagbibihis ang sofa sa ilang araw ng taon, gaya ng Halloween at Pasko</string>
     <string name="sheets_holiday_off_subtitle">Grinch mode. Simple lang ang sofa buong taon</string>

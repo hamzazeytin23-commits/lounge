@@ -192,6 +192,12 @@
     <string name="sheets_tile_size_subtitle">Seberapa besar kartu di setiap baris</string>
     <string name="sheets_clock_title">Jam</string>
     <string name="sheets_clock_subtitle">Waktu di pojok atas</string>
+    <string name="sheets_mark_title">Logo</string>
+    <string name="sheets_mark_subtitle">Sofa dan nama di pojok atas</string>
+    <string name="sheets_row_titles_title">Judul baris</string>
+    <string name="sheets_row_titles_subtitle">Nama di atas baris layar utama</string>
+    <string name="sheets_round_apps_title">Ikon aplikasi bulat</string>
+    <string name="sheets_round_apps_subtitle">Aplikasi di layar utama berbentuk lingkaran</string>
     <string name="sheets_holiday_title">Logo hari raya</string>
     <string name="sheets_holiday_subtitle">Sofa berdandan pada beberapa hari dalam setahun, seperti Halloween dan Natal</string>
     <string name="sheets_holiday_off_subtitle">Mode Grinch. Sofa tetap polos sepanjang tahun</string>

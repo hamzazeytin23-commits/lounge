@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import android.hardware.input.InputManager
 import android.view.InputDevice
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import kotlinx.coroutines.launch
@@ -104,7 +105,8 @@ internal fun keptOnceMeasured(): Modifier {
 
 /** A row header's height: as designed, and taller by what larger text adds to its line. */
 @Composable
-internal fun rowHeaderHeight(): Dp = Dimens.rowHeaderHeight + 40.dp * (LoungeTheme.textScale - 1f)
+internal fun rowHeaderHeight(titled: Boolean = LocalRowTitles.current): Dp =
+    if (titled) Dimens.rowHeaderHeight + 40.dp * (LoungeTheme.textScale - 1f) else UntitledRowHeader
 
 /**
  * A content row: a header with an optional badge and a pivot-scrolling tile list that remembers its
@@ -139,7 +141,10 @@ fun ContentRow(
     val tiles = rememberUpdatedState(row.tiles)
     val focusedIndex = remember(row.id) { derivedStateOf { tiles.value.indexOfFirst { it.id == focusedId.value } } }
     val focusedRow = remember(isFocusedRow) { derivedStateOf { isFocusedRow() } }
-    val size = tileSize(row.kind, if (LocalLargeTiles.current) row.size.larger() else row.size)
+    val sized = tileSize(row.kind, if (LocalLargeTiles.current) row.size.larger() else row.size)
+    // A round app is as wide as the banner it replaces is tall, and names itself under focus.
+    val round = row.kind == TileKind.APP_BANNER && LocalRoundApps.current
+    val size = if (round) DpSize(sized.height, sized.height) else sized
     val safeXPx = with(LocalDensity.current) { Dimens.safeX.toPx() }
     val titleLine = FocusedTitleGap + with(LocalDensity.current) { LoungeTheme.typography.meta.lineHeight.toDp() }
     // The header follows the light without recomposing the row: its alpha eases as the layer reads it.
@@ -162,27 +167,31 @@ fun ContentRow(
     }
 
     Column(modifier.fillMaxWidth()) {
-        Row(
-            Modifier
-                .padding(start = Dimens.safeX)
-                .height(rowHeaderHeight())
-                .graphicsLayer {
-                    alpha = headerAlpha.toward(if (focusedRow.value) 1f else 0.62f, light, motion.settleMs, motion.settleEasing)
-                    // Nothing in a header overlaps, so its alpha needs no layer of its own.
-                    compositingStrategy = CompositingStrategy.ModulateAlpha
-                },
-            verticalAlignment = Alignment.Top,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            Text(row.title, style = LoungeTheme.typography.headline, color = colors.limelight, modifier = Modifier.alignByBaseline())
-            when (row.badge) {
-                Badge.LIVE -> RowLiveDot(Modifier.padding(top = 15.dp))
-                Badge.CONTROLLER -> ControllerGlyph(Modifier.padding(top = 5.dp).size(30.dp))
-                else -> Unit
+        if (LocalRowTitles.current) {
+            Row(
+                Modifier
+                    .padding(start = Dimens.safeX)
+                    .height(rowHeaderHeight())
+                    .graphicsLayer {
+                        alpha = headerAlpha.toward(if (focusedRow.value) 1f else 0.62f, light, motion.settleMs, motion.settleEasing)
+                        // Nothing in a header overlaps, so its alpha needs no layer of its own.
+                        compositingStrategy = CompositingStrategy.ModulateAlpha
+                    },
+                verticalAlignment = Alignment.Top,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Text(row.title, style = LoungeTheme.typography.headline, color = colors.limelight, modifier = Modifier.alignByBaseline())
+                when (row.badge) {
+                    Badge.LIVE -> RowLiveDot(Modifier.padding(top = 15.dp))
+                    Badge.CONTROLLER -> ControllerGlyph(Modifier.padding(top = 5.dp).size(30.dp))
+                    else -> Unit
+                }
+                // Beside the header, so the row's height and the focus line stay as they are.
+                row.note?.let { Text(it, style = LoungeTheme.typography.meta, color = colors.dust, maxLines = 1, modifier = Modifier.alignByBaseline()) }
+                RowHint(hint, Modifier.alignByBaseline())
             }
-            // Beside the header, so the row's height and the focus line stay as they are.
-            row.note?.let { Text(it, style = LoungeTheme.typography.meta, color = colors.dust, maxLines = 1, modifier = Modifier.alignByBaseline()) }
-            RowHint(hint, Modifier.alignByBaseline())
+        } else {
+            Spacer(Modifier.height(rowHeaderHeight()))
         }
         CompositionLocalProvider(LocalBringIntoViewSpec provides pivotSpec(safeXPx)) {
             LazyRow(
@@ -240,10 +249,11 @@ fun ContentRow(
                             held = held.value,
                             nudge = nudgeRead,
                             shown = shown,
+                            round = round,
                             // A badge the row wears by its title is not repeated on every tile.
                             badged = tile.badge != row.badge,
                         )
-                        if (row.kind == TileKind.POSTER) {
+                        if (row.kind == TileKind.POSTER || round) {
                             val showTitle = remember(index) { derivedStateOf { focusedRow.value && focusedIndex.value == index } }
                             // The line keeps its height while empty, so the rows below stay where they are as focus comes and goes.
                             Box(Modifier.height(titleLine)) { FocusedTitle(visible = showTitle.value, title = posterLine(tile), width = size.width) }

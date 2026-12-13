@@ -119,6 +119,8 @@ fun TopBar(
     modifier: Modifier = Modifier,
     /** Whether the time shows at the end of the bar. */
     showClock: Boolean = true,
+    /** Whether the mark shows at the start of the bar. */
+    showMark: Boolean = true,
     /** Kids mode: the bar keeps to search and the clock, and Settings gives way to the door for grown-ups. */
     kids: Boolean = false,
     /** When a code reported forgotten ends Kids mode, said beside the mark until then. */
@@ -159,7 +161,7 @@ fun TopBar(
             .focusProperties { down = downFocus() },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Mark(rememberHoliday(LocalHolidayMarks.current), kids)
+        if (showMark) Mark(rememberHoliday(LocalHolidayMarks.current), kids)
         if (kids && kidsEndsAt != null) {
             Text(
                 resetShort(kidsEndsAt),

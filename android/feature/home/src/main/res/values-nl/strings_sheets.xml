@@ -202,6 +202,12 @@
     <string name="sheets_tile_size_subtitle">Hoe groot de tegels in elke rij zijn</string>
     <string name="sheets_clock_title">Klok</string>
     <string name="sheets_clock_subtitle">De tijd in de bovenhoek</string>
+    <string name="sheets_mark_title">Logo</string>
+    <string name="sheets_mark_subtitle">De bank en de naam in de bovenhoek</string>
+    <string name="sheets_row_titles_title">Rijtitels</string>
+    <string name="sheets_row_titles_subtitle">De namen boven de rijen op het startscherm</string>
+    <string name="sheets_round_apps_title">Ronde app-pictogrammen</string>
+    <string name="sheets_round_apps_subtitle">Apps op het startscherm als cirkels</string>
     <string name="sheets_holiday_title">Feestlogo\'s</string>
     <string name="sheets_holiday_subtitle">De bank kleedt zich aan voor een paar dagen per jaar, zoals Halloween en Kerstmis</string>
     <string name="sheets_holiday_off_subtitle">Grinch-modus. De bank blijft het hele jaar gewoon</string>

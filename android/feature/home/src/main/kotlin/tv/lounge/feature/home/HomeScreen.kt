@@ -809,6 +809,7 @@ fun HomeScreen(
                 onSettings = { uiSounds?.open(); openOverlay(Overlay.QuickSettings) },
                 modifier = Modifier.graphicsLayer { alpha = roomAlpha.value },
                 showClock = uiPrefs.showClock,
+                showMark = uiPrefs.showMark,
                 kids = snapshot.kids,
                 kidsEndsAt = state.kidsEndsAt,
             )
@@ -818,12 +819,12 @@ fun HomeScreen(
                 // and a clip hides what sits under the lowered Stage, so neither the proscenium
                 // nor the band closing lays them out.
                 val density = androidx.compose.ui.platform.LocalDensity.current
-                val headerPx = with(density) { rowHeaderHeight().toPx() }
+                val headerPx = with(density) { rowHeaderHeight(uiPrefs.showRowTitles).toPx() }
                 val collapsedPx = with(density) { StageCollapsedHeight.toPx() }
                 val belowStage = remember(collapsedPx) { TopInsetShape(collapsedPx) }
                 if (uiPrefs.showStage) BandRise(state, firstRowId)
                 val stageHidden = !uiPrefs.showStage
-                CompositionLocalProvider(LocalBringIntoViewSpec provides pivotSpec(collapsedPx + headerPx), LocalPendingPresses provides state.pending) {
+                CompositionLocalProvider(LocalBringIntoViewSpec provides pivotSpec(collapsedPx + headerPx), LocalPendingPresses provides state.pending, LocalRowTitles provides uiPrefs.showRowTitles, LocalRoundApps provides uiPrefs.roundApps) {
                     LazyColumn(
                         state = listState,
                         // Room for the lowered Stage above the first row, and enough below the last row for it to reach the focus line.

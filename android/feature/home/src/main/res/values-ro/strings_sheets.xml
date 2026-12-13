@@ -212,6 +212,12 @@
     <string name="sheets_tile_size_subtitle">Cât de mari sunt cardurile din fiecare rând</string>
     <string name="sheets_clock_title">Ceas</string>
     <string name="sheets_clock_subtitle">Ora în colțul de sus</string>
+    <string name="sheets_mark_title">Siglă</string>
+    <string name="sheets_mark_subtitle">Canapeaua și numele din colțul de sus</string>
+    <string name="sheets_row_titles_title">Titlurile rândurilor</string>
+    <string name="sheets_row_titles_subtitle">Numele de deasupra rândurilor de pe ecranul principal</string>
+    <string name="sheets_round_apps_title">Pictograme rotunde</string>
+    <string name="sheets_round_apps_subtitle">Aplicațiile de pe ecranul principal ca cercuri</string>
     <string name="sheets_holiday_title">Logouri de sărbători</string>
     <string name="sheets_holiday_subtitle">Canapeaua se îmbracă de sărbătoare câteva zile pe an, cum ar fi de Halloween și de Crăciun</string>
     <string name="sheets_holiday_off_subtitle">Modul Grinch. Canapeaua rămâne simplă tot anul</string>

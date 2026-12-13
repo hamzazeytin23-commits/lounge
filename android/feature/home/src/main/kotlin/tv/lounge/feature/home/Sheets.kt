@@ -795,6 +795,36 @@ fun QuickSettingsSheet(
                 )
                 SheetRow(
                     icon = SettingsGlyphs.Sofa,
+                    title = stringResource(R.string.sheets_mark_title),
+                    subtitle = stringResource(R.string.sheets_mark_subtitle),
+                    subtitleLines = WHOLE,
+                    value = if (ui.showMark) on else off,
+                    accent = if (ui.showMark) colors.signal else colors.dust,
+                    onClick = { save { setShowMark(!ui.showMark) } },
+                    onCycle = { save { setShowMark(!ui.showMark) } },
+                )
+                SheetRow(
+                    icon = LoungeIcons.Rows,
+                    title = stringResource(R.string.sheets_row_titles_title),
+                    subtitle = stringResource(R.string.sheets_row_titles_subtitle),
+                    subtitleLines = WHOLE,
+                    value = if (ui.showRowTitles) on else off,
+                    accent = if (ui.showRowTitles) colors.signal else colors.dust,
+                    onClick = { save { setShowRowTitles(!ui.showRowTitles) } },
+                    onCycle = { save { setShowRowTitles(!ui.showRowTitles) } },
+                )
+                SheetRow(
+                    icon = LoungeIcons.Apps,
+                    title = stringResource(R.string.sheets_round_apps_title),
+                    subtitle = stringResource(R.string.sheets_round_apps_subtitle),
+                    subtitleLines = WHOLE,
+                    value = if (ui.roundApps) on else off,
+                    accent = if (ui.roundApps) colors.signal else colors.dust,
+                    onClick = { save { setRoundApps(!ui.roundApps) } },
+                    onCycle = { save { setRoundApps(!ui.roundApps) } },
+                )
+                SheetRow(
+                    icon = SettingsGlyphs.Sofa,
                     title = stringResource(R.string.sheets_holiday_title),
                     subtitle = stringResource(if (ui.holidayMarks) R.string.sheets_holiday_subtitle else R.string.sheets_holiday_off_subtitle),
                     subtitleLines = WHOLE,

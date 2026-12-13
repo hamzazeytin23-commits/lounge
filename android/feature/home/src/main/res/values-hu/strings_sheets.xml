@@ -207,6 +207,12 @@
     <string name="sheets_tile_size_subtitle">Mekkorák a kártyák a sorokban</string>
     <string name="sheets_clock_title">Óra</string>
     <string name="sheets_clock_subtitle">Az idő a felső sarokban</string>
+    <string name="sheets_mark_title">Logó</string>
+    <string name="sheets_mark_subtitle">A kanapé és a név a felső sarokban</string>
+    <string name="sheets_row_titles_title">Sorcímek</string>
+    <string name="sheets_row_titles_subtitle">A nevek a kezdőképernyő sorai felett</string>
+    <string name="sheets_round_apps_title">Kerek alkalmazásikonok</string>
+    <string name="sheets_round_apps_subtitle">Az alkalmazások körként a kezdőképernyőn</string>
     <string name="sheets_holiday_title">Ünnepi logók</string>
     <string name="sheets_holiday_subtitle">A kanapé az év néhány napján ünneplőbe öltözik, például halloweenkor és karácsonykor</string>
     <string name="sheets_holiday_off_subtitle">Grincs mód. A kanapé egész évben dísztelen marad</string>

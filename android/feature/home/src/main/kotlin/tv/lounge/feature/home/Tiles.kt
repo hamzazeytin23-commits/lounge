@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -98,6 +99,15 @@ import tv.lounge.design.lightState
 /** Whether rows draw their tiles a size up, as Settings has it. */
 val LocalLargeTiles = staticCompositionLocalOf { false }
 
+/** Whether the home's rows have their titles, as Settings has it. */
+val LocalRowTitles = staticCompositionLocalOf { true }
+
+/** Whether apps in the home's rows are circles, as Settings has it. */
+val LocalRoundApps = staticCompositionLocalOf { false }
+
+/** The room left above a row that has no title. */
+internal val UntitledRowHeader = 8.dp
+
 /** The next size up, where there is one. */
 internal fun RowSize.larger(): RowSize = when (this) {
     RowSize.S -> RowSize.M
@@ -151,6 +161,8 @@ fun TileView(
     shown: () -> Boolean = { true },
     /** Replaces what is read out, for a tile whose words are drawn elsewhere. */
     description: String? = null,
+    /** Draws an app as a circle around its icon. [size] is then square. */
+    round: Boolean = false,
 ) {
     val colors = LoungeTheme.colors
     val motion = LoungeTheme.motion
@@ -200,8 +212,9 @@ fun TileView(
     val drawn = if (kind == TileKind.COMPACT) DpSize(size.width * LoungeTheme.textScale, maxOf(size.height, compactHeight)) else size
 
     // The curtain only shows where no picture covers it; an opaque JPEG over it would be pure overdraw.
-    val needsCurtain = kind == TileKind.COMPACT || tile.artworkPath == null
-    val shape = remember { RoundedCornerShape(Dimens.tileRadius) }
+    val needsCurtain = round || kind == TileKind.COMPACT || tile.artworkPath == null
+    val radius = if (round) size.height / 2 else Dimens.tileRadius
+    val shape = remember(radius) { RoundedCornerShape(radius) }
     val menu = hasMenu(tile)
     Box(
         modifier
@@ -234,28 +247,28 @@ fun TileView(
                 scaleY = scale
                 translationX = nudge?.invoke() ?: 0f
             }
-            .lightGlow(lightColor, glow, cornerRadius = Dimens.tileRadius)
+            .lightGlow(lightColor, glow, cornerRadius = radius)
             .graphicsLayer {
                 this.shape = shape
                 clip = true
                 // An app hidden from every row sits back until it has focus. On this layer, so the glow outside it is not cut off.
                 if (tile.hidden) alpha = 0.45f + 0.55f * litLevel.value
             }
-            .focusRim(colors, { litLevel.value }, Dimens.tileRadius)
+            .focusRim(colors, { litLevel.value }, radius)
             .size(drawn)
             .then(if (needsCurtain) Modifier.background(colors.curtain) else Modifier),
     ) {
         when (kind) {
             TileKind.POSTER -> PosterContent(tile, filter, size)
             TileKind.LANDSCAPE -> LandscapeContent(tile, filter, brightnessNow, chrome, size, badged, focused)
-            TileKind.APP_BANNER -> AppBannerContent(tile, filter, size, focused)
+            TileKind.APP_BANNER -> if (round) RoundAppContent(tile, filter, size) else AppBannerContent(tile, filter, size, focused)
             TileKind.COMPACT -> CompactContent(tile, filter, brightnessNow, lightColor, drawn, focused)
         }
         // A pinned tile says so where it sits, so the word in the menu has something to point at.
         // The live badge owns the top-right corner, so the mark steps down beside the progress bar.
         if (kind != TileKind.COMPACT && (tile.pinned || tile.stagePinned)) {
             val live = tile.badge == Badge.LIVE && chrome && badged
-            PinMark(Modifier.align(if (live) Alignment.BottomEnd else Alignment.TopEnd).padding(horizontal = 10.dp, vertical = if (live) 22.dp else 10.dp))
+            PinMark(Modifier.align(if (round) Alignment.BottomCenter else if (live) Alignment.BottomEnd else Alignment.TopEnd).padding(horizontal = 10.dp, vertical = if (live) 22.dp else 10.dp))
         }
     }
 }
@@ -607,6 +620,20 @@ private fun AppBannerContent(tile: Tile, filter: () -> androidx.compose.ui.graph
                 // Two tiles have a line under the name: All apps says how many it opens onto, a hidden app that it is hidden.
                 (tile.subtitle ?: if (tile.hidden) stringResource(DesignR.string.common_hidden) else null)?.let { Text(it, style = LoungeTheme.typography.caption, color = colors.dust, maxLines = 1) }
             }
+        }
+    }
+}
+
+/** An app as a circle: its icon in the middle, or the middle of its banner when it has no icon. */
+@Composable
+private fun RoundAppContent(tile: Tile, filter: () -> androidx.compose.ui.graphics.ColorFilter?, size: DpSize) {
+    val colors = LoungeTheme.colors
+    val picture = size.width * 0.62f
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        when {
+            tile.iconPath != null -> FilteredPicture(tile.iconPath!!, filter, null, DpSize(picture, picture), ContentScale.Fit, Modifier.size(picture).clip(CircleShape))
+            tile.artworkPath != null -> FilteredPicture(tile.artworkPath!!, filter, null, size, ContentScale.Crop, Modifier.fillMaxSize())
+            else -> Icon(LoungeIcons.Apps, contentDescription = null, tint = if (tile.id == "control:allapps") colors.houselight else colors.dust, modifier = Modifier.size(48.dp))
         }
     }
 }

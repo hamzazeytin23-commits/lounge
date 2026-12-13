@@ -222,6 +222,12 @@
     <string name="sheets_tile_size_subtitle">Jak duże są kafelki w każdym rzędzie</string>
     <string name="sheets_clock_title">Zegar</string>
     <string name="sheets_clock_subtitle">Godzina w górnym rogu</string>
+    <string name="sheets_mark_title">Logo</string>
+    <string name="sheets_mark_subtitle">Kanapa i nazwa w górnym rogu</string>
+    <string name="sheets_row_titles_title">Tytuły rzędów</string>
+    <string name="sheets_row_titles_subtitle">Nazwy nad rzędami ekranu głównego</string>
+    <string name="sheets_round_apps_title">Okrągłe ikony</string>
+    <string name="sheets_round_apps_subtitle">Aplikacje na ekranie głównym jako koła</string>
     <string name="sheets_holiday_title">Świąteczne logo</string>
     <string name="sheets_holiday_subtitle">Kanapa przebiera się na kilka dni w roku, np. na Halloween i Boże Narodzenie</string>
     <string name="sheets_holiday_off_subtitle">Tryb Grincha. Kanapa przez cały rok jest zwyczajna</string>

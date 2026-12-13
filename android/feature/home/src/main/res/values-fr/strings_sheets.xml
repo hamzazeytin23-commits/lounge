@@ -212,6 +212,12 @@
     <string name="sheets_tile_size_subtitle">La taille des vignettes de chaque rangée</string>
     <string name="sheets_clock_title">Horloge</string>
     <string name="sheets_clock_subtitle">L’heure dans le coin supérieur</string>
+    <string name="sheets_mark_title">Logo</string>
+    <string name="sheets_mark_subtitle">Le canapé et le nom dans le coin supérieur</string>
+    <string name="sheets_row_titles_title">Titres des rangées</string>
+    <string name="sheets_row_titles_subtitle">Les noms au-dessus des rangées de l\'accueil</string>
+    <string name="sheets_round_apps_title">Icônes rondes</string>
+    <string name="sheets_round_apps_subtitle">Les applis de l\'accueil en cercles</string>
     <string name="sheets_holiday_title">Logos de fête</string>
     <string name="sheets_holiday_subtitle">Le canapé se déguise quelques jours par an, comme à Halloween et à Noël</string>
     <string name="sheets_holiday_off_subtitle">Mode Grinch. Le canapé reste tel quel toute l’année</string>
