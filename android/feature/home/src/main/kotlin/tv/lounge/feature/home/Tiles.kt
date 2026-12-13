@@ -1,5 +1,11 @@
 package tv.lounge.feature.home
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.runtime.produceState
+import androidx.compose.foundation.layout.requiredSize
+import android.graphics.BitmapFactory
 import androidx.compose.runtime.staticCompositionLocalOf
 import android.content.res.Resources
 import androidx.compose.animation.AnimatedVisibility
@@ -163,6 +169,8 @@ fun TileView(
     description: String? = null,
     /** Draws an app as a circle around its icon. [size] is then square. */
     round: Boolean = false,
+    /** Grows from its start edge when lit, so that edge stays in line with the rows around it. */
+    aligned: Boolean = false,
 ) {
     val colors = LoungeTheme.colors
     val motion = LoungeTheme.motion
@@ -245,6 +253,7 @@ fun TileView(
                 val scale = 1f + litScale * litLevel.value
                 scaleX = scale
                 scaleY = scale
+                if (aligned) transformOrigin = TransformOrigin(0f, 0.5f)
                 translationX = nudge?.invoke() ?: 0f
             }
             .lightGlow(lightColor, glow, cornerRadius = radius)
@@ -624,18 +633,45 @@ private fun AppBannerContent(tile: Tile, filter: () -> androidx.compose.ui.graph
     }
 }
 
-/** An app as a circle: its icon in the middle, or the middle of its banner when it has no icon. */
+/**
+ * An app as a circle filled with its own colour: its banner across the middle, on the colours of
+ * the banner's top and bottom edges, or its icon where it has no banner.
+ */
 @Composable
 private fun RoundAppContent(tile: Tile, filter: () -> androidx.compose.ui.graphics.ColorFilter?, size: DpSize) {
     val colors = LoungeTheme.colors
-    val picture = size.width * 0.62f
+    val picture = size.width * 0.72f
+    val banner = tile.artworkPath
+    val edges by produceState<Pair<Color, Color>?>(null, banner) { value = banner?.let { withContext(Dispatchers.IO) { edgeColors(it) } } }
+    // Wider than the circle, which trims the banner's empty sides and draws the logo larger.
+    val wide = DpSize(size.width * 1.3f, size.width * 1.3f * 9f / 16f)
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         when {
+            banner != null -> {
+                edges?.let { (top, bottom) ->
+                    Box(Modifier.fillMaxSize().drawBehind {
+                        drawRect(Brush.verticalGradient(0.14f to top, 0.86f to bottom), colorFilter = filter())
+                    })
+                }
+                FilteredPicture(banner, filter, null, wide, ContentScale.Fit, Modifier.requiredSize(wide.width, wide.height))
+            }
             tile.iconPath != null -> FilteredPicture(tile.iconPath!!, filter, null, DpSize(picture, picture), ContentScale.Fit, Modifier.size(picture).clip(CircleShape))
-            tile.artworkPath != null -> FilteredPicture(tile.artworkPath!!, filter, null, size, ContentScale.Crop, Modifier.fillMaxSize())
             else -> Icon(LoungeIcons.Apps, contentDescription = null, tint = if (tile.id == "control:allapps") colors.houselight else colors.dust, modifier = Modifier.size(48.dp))
         }
     }
+}
+
+/** The colours a picture has at the middle of its top and bottom edges, or null when it cannot be read. */
+private fun edgeColors(path: String): Pair<Color, Color>? {
+    val bitmap = BitmapFactory.decodeFile(path, BitmapFactory.Options().apply { inSampleSize = 4 }) ?: return null
+    val x = bitmap.width / 2
+    val inset = minOf(2, bitmap.height - 1)
+    val top = bitmap.getPixel(x, inset)
+    val bottom = bitmap.getPixel(x, bitmap.height - 1 - inset)
+    bitmap.recycle()
+    // A see-through edge has no colour of its own to fill with.
+    if (top ushr 24 < 255 || bottom ushr 24 < 255) return null
+    return Color(top) to Color(bottom)
 }
 
 /** An icon and two lines; both are cut at a word and run across once the tile has held focus a while. */

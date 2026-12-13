@@ -1,5 +1,7 @@
 package tv.lounge.feature.home
 
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.focusGroup
@@ -200,6 +202,12 @@ fun ContentRow(
                 horizontalArrangement = Arrangement.spacedBy(Dimens.gutter),
                 modifier = Modifier
                     .fillMaxWidth()
+                    // A tile scrolled past the start is not left half showing in the margin.
+                    .drawWithContent {
+                        clipRect(left = (Dimens.safeX - Dimens.gutter).toPx(), top = -size.height, bottom = size.height * 2) {
+                            this@drawWithContent.drawContent()
+                        }
+                    }
                     .glowRoom()
                     .onPreviewKeyEvent { e ->
                         if (e.type == KeyEventType.KeyDown && e.nativeKeyEvent.repeatCount == 0) {
@@ -250,6 +258,7 @@ fun ContentRow(
                             nudge = nudgeRead,
                             shown = shown,
                             round = round,
+                            aligned = true,
                             // A badge the row wears by its title is not repeated on every tile.
                             badged = tile.badge != row.badge,
                         )
