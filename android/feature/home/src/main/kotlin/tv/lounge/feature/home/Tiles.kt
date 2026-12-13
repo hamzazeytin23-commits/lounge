@@ -1,5 +1,6 @@
 package tv.lounge.feature.home
 
+import androidx.compose.ui.graphics.drawscope.Stroke
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import androidx.compose.ui.graphics.TransformOrigin
@@ -257,13 +258,19 @@ fun TileView(
                 translationX = nudge?.invoke() ?: 0f
             }
             .lightGlow(lightColor, glow, cornerRadius = radius)
+            // A circle's ring stands a little off it, outside what the tile clips.
+            .drawBehind {
+                if (round && litLevel.value > 0.001f) {
+                    drawCircle(colors.limelight, radius = this.size.width / 2 + 6.dp.toPx(), alpha = litLevel.value, style = Stroke(3.dp.toPx()))
+                }
+            }
             .graphicsLayer {
                 this.shape = shape
                 clip = true
                 // An app hidden from every row sits back until it has focus. On this layer, so the glow outside it is not cut off.
                 if (tile.hidden) alpha = 0.45f + 0.55f * litLevel.value
             }
-            .focusRim(colors, { litLevel.value }, radius)
+            .focusRim(colors, { if (round) 0f else litLevel.value }, radius)
             .size(drawn)
             .then(if (needsCurtain) Modifier.background(colors.curtain) else Modifier),
     ) {

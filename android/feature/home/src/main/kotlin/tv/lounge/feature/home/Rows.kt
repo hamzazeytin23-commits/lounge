@@ -1,5 +1,8 @@
 package tv.lounge.feature.home
 
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.animation.core.Animatable
@@ -262,7 +265,19 @@ fun ContentRow(
                             // A badge the row wears by its title is not repeated on every tile.
                             badged = tile.badge != row.badge,
                         )
-                        if (row.kind == TileKind.POSTER || round) {
+                        if (round) {
+                            // Every circle is named, as a logo alone does not always say what it opens.
+                            Text(
+                                tile.title,
+                                style = LoungeTheme.typography.meta,
+                                color = colors.limelight,
+                                textAlign = TextAlign.Center,
+                                minLines = 2,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(top = 18.dp).width(size.width),
+                            )
+                        } else if (row.kind == TileKind.POSTER) {
                             val showTitle = remember(index) { derivedStateOf { focusedRow.value && focusedIndex.value == index } }
                             // The line keeps its height while empty, so the rows below stay where they are as focus comes and goes.
                             Box(Modifier.height(titleLine)) { FocusedTitle(visible = showTitle.value, title = posterLine(tile), width = size.width) }
