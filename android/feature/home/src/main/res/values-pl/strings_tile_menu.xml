@@ -7,6 +7,8 @@
     <string name="tile_menu_uninstall">Odinstaluj</string>
     <string name="tile_menu_move_left">Przesuń w lewo</string>
     <string name="tile_menu_move_right">Przesuń w prawo</string>
+    <string name="tile_menu_move">Przenieś</string>
+    <string name="tile_menu_move_first">Na początek</string>
     <string name="tile_menu_adjust">Dostosuj</string>
     <string name="tile_menu_pin_app">Przypnij na początku Twoich aplikacji</string>
     <string name="tile_menu_pin_app_detail">Zostaje przed ostatnio otwartymi</string>

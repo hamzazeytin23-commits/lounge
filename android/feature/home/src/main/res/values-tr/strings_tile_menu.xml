@@ -8,6 +8,8 @@
     <string name="tile_menu_uninstall">Kaldır</string>
     <string name="tile_menu_move_left">Sola taşı</string>
     <string name="tile_menu_move_right">Sağa taşı</string>
+    <string name="tile_menu_move">Taşı</string>
+    <string name="tile_menu_move_first">En başa taşı</string>
     <string name="tile_menu_adjust">Ayarla</string>
     <string name="tile_menu_pin_app">Uygulamalarınız sırasının başına sabitle</string>
     <string name="tile_menu_pin_app_detail">Son kullanılan uygulamaların önünde sabit kalır</string>

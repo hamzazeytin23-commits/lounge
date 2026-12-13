@@ -7,6 +7,8 @@
     <string name="tile_menu_uninstall">Uninstal</string>
     <string name="tile_menu_move_left">Geser ke kiri</string>
     <string name="tile_menu_move_right">Geser ke kanan</string>
+    <string name="tile_menu_move">Pindahkan</string>
+    <string name="tile_menu_move_first">Pindah ke awal</string>
     <string name="tile_menu_adjust">Atur</string>
     <string name="tile_menu_pin_app">Sematkan di depan Aplikasi Anda</string>
     <string name="tile_menu_pin_app_detail">Tetap di depan aplikasi terbaru</string>

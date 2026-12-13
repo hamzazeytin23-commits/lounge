@@ -7,6 +7,8 @@
     <string name="tile_menu_uninstall">Verwijderen</string>
     <string name="tile_menu_move_left">Naar links verplaatsen</string>
     <string name="tile_menu_move_right">Naar rechts verplaatsen</string>
+    <string name="tile_menu_move">Verplaatsen</string>
+    <string name="tile_menu_move_first">Naar het begin</string>
     <string name="tile_menu_adjust">Aanpassen</string>
     <string name="tile_menu_pin_app">Vooraan in Je apps vastmaken</string>
     <string name="tile_menu_pin_app_detail">Blijft vooraan staan, vóór recente apps</string>

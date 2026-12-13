@@ -10,6 +10,7 @@
     <string name="home_screen_row_hidden">Fileira “%1$s” oculta. Traga de volta em Configurações, Fileiras</string>
     <string name="home_screen_row_hidden_unnamed">Fileira oculta. Traga de volta em Configurações, Fileiras</string>
     <string name="home_screen_pinned_app">Fixado no início de Seus apps</string>
+    <string name="home_screen_moving">Mova com esquerda e direita, OK para soltar</string>
     <string name="home_screen_unpinned_app">Desafixado de Seus apps</string>
     <string name="home_screen_pinned_stage">Fixado no Palco</string>
     <string name="home_screen_unpinned_stage">Desafixado do Palco</string>

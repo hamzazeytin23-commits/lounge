@@ -10,6 +10,7 @@
     <string name="home_screen_row_hidden">%1$s disembunyikan. Setelan, Baris mengembalikannya</string>
     <string name="home_screen_row_hidden_unnamed">Baris disembunyikan. Setelan, Baris mengembalikannya</string>
     <string name="home_screen_pinned_app">Disematkan di depan Aplikasi Anda</string>
+    <string name="home_screen_moving">Kiri dan kanan untuk memindahkan, OK untuk menaruh</string>
     <string name="home_screen_unpinned_app">Sematan dilepas dari Aplikasi Anda</string>
     <string name="home_screen_pinned_stage">Disematkan ke Sorotan</string>
     <string name="home_screen_unpinned_stage">Sematan dilepas dari Sorotan</string>

@@ -7,6 +7,8 @@
     <string name="tile_menu_uninstall">Deinstallieren</string>
     <string name="tile_menu_move_left">Nach links verschieben</string>
     <string name="tile_menu_move_right">Nach rechts verschieben</string>
+    <string name="tile_menu_move">Verschieben</string>
+    <string name="tile_menu_move_first">An den Anfang</string>
     <string name="tile_menu_adjust">Anpassen</string>
     <string name="tile_menu_pin_app">Vorn in „Deine Apps“ anheften</string>
     <string name="tile_menu_pin_app_detail">Bleibt vor den zuletzt geöffneten Apps</string>

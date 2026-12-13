@@ -7,6 +7,8 @@
     <string name="tile_menu_uninstall">Desinstalar</string>
     <string name="tile_menu_move_left">Mover para a esquerda</string>
     <string name="tile_menu_move_right">Mover para a direita</string>
+    <string name="tile_menu_move">Mover</string>
+    <string name="tile_menu_move_first">Mover para o início</string>
     <string name="tile_menu_adjust">Ajustar</string>
     <string name="tile_menu_pin_app">Fixar no início de Seus apps</string>
     <string name="tile_menu_pin_app_detail">Fica no lugar, à frente dos apps recentes</string>

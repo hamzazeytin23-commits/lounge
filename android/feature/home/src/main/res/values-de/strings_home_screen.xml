@@ -10,6 +10,7 @@
     <string name="home_screen_row_hidden">„%1$s“ ausgeblendet. Über Einstellungen, Reihen kommt sie zurück</string>
     <string name="home_screen_row_hidden_unnamed">Reihe ausgeblendet. Über Einstellungen, Reihen kommt sie zurück</string>
     <string name="home_screen_pinned_app">Vorn in „Deine Apps“ angeheftet</string>
+    <string name="home_screen_moving">Links und rechts verschieben, OK zum Ablegen</string>
     <string name="home_screen_unpinned_app">Von „Deine Apps“ losgelöst</string>
     <string name="home_screen_pinned_stage">An die Bühne angeheftet</string>
     <string name="home_screen_unpinned_stage">Von der Bühne losgelöst</string>

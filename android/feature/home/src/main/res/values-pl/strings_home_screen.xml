@@ -10,6 +10,7 @@
     <string name="home_screen_row_hidden">Ukryto: %1$s. Przywrócisz w Ustawieniach, w sekcji Rzędy</string>
     <string name="home_screen_row_hidden_unnamed">Ukryto rząd. Przywrócisz go w Ustawieniach, w sekcji Rzędy</string>
     <string name="home_screen_pinned_app">Przypięto na początku Twoich aplikacji</string>
+    <string name="home_screen_moving">Przesuwaj w lewo i prawo, OK, aby upuścić</string>
     <string name="home_screen_unpinned_app">Odpięto od Twoich aplikacji</string>
     <string name="home_screen_pinned_stage">Przypięto do Sceny</string>
     <string name="home_screen_unpinned_stage">Odpięto od Sceny</string>

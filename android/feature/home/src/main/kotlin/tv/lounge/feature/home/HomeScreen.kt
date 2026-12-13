@@ -279,11 +279,15 @@ fun HomeScreen(
     // With no Stage and no rows yet, focus waits on the top bar for the first row.
     val awaitingRows = remember { mutableStateOf(false) }
 
+    // The app picked up from its menu, which Left and Right carry along its row until OK.
+    var moving by remember { mutableStateOf<Moving?>(null) }
+
     /**
      * Home means the Stage: expand it, bring the rows back to the top and move focus there. With
      * the Stage turned off in Settings, home is the first tile of the first row.
      */
     fun goToStage(snap: Boolean = false) {
+        moving = null
         if (!stageShown.value) {
             val first = homeRows.value.firstOrNull()
             scope.launch {
@@ -745,7 +749,35 @@ fun HomeScreen(
                 } else if (e.type == KeyEventType.KeyUp) {
                     uiSounds?.repeating = false
                 }
+                val carried = moving
                 when {
+                    carried != null && state.overlay == Overlay.None -> {
+                        val down = e.type == KeyEventType.KeyDown
+                        val drop = e.key == Key.DirectionCenter || e.key == Key.Enter || e.key == Key.NumPadEnter || e.key == Key.ButtonA
+                        val tiles = snapshot.rows.firstOrNull { it.id == carried.rowId }?.tiles.orEmpty()
+                        val at = tiles.indexOfFirst { it.id == carried.tileId }
+                        val group = groupOfRow(carried.rowId)
+                        fun moveTo(index: Int) {
+                            carried.moved = true
+                            core.command(
+                                if (group != null) LayoutCommand.MoveInGroup(group, carried.pkg, index.toUInt()) else LayoutCommand.MoveApp(carried.pkg, index.toUInt()),
+                            )
+                        }
+                        when {
+                            at < 0 -> moving = null
+                            e.key == Key.DirectionLeft -> if (down && at > 0) moveTo(at - 1)
+                            // Among the pins only, as a step from the menu is.
+                            e.key == Key.DirectionRight -> if (down && tiles.getOrNull(at + 1)?.let { it.pinned || group != null } == true) moveTo(at + 1)
+                            drop || e.isBack() -> if (down) {
+                                // A release whose press went to the menu does not drop it.
+                                if (e.nativeKeyEvent.repeatCount == 0) carried.pressed = true
+                            } else if (carried.pressed) {
+                                if (e.isBack()) moveTo(carried.from)
+                                moving = null
+                            }
+                        }
+                        true
+                    }
                     e.isBack() && state.overlay == Overlay.None -> {
                         if (e.type == KeyEventType.KeyUp) {
                             when (homeBack(state.region, state.playbillFocused)) {
@@ -865,8 +897,8 @@ fun HomeScreen(
                             onTileClick = { perform(it) },
                             onTileLongPress = { tile, bounds, fr -> openMenu(tile, row.id, bounds, fr) },
                             modifier = keptOnceMeasured(),
-                            heldTileId = { heldHomeMenu()?.tile?.id },
-                            heldRowId = { heldHomeMenu()?.rowId },
+                            heldTileId = { heldHomeMenu()?.tile?.id ?: moving?.tileId },
+                            heldRowId = { heldHomeMenu()?.rowId ?: moving?.rowId },
                             shown = { shown.value },
                             hint = { holdHint.takeIf { hintsOn.value && hintedRow.value == row.id } },
                         )
@@ -1152,6 +1184,17 @@ fun HomeScreen(
             )
         }
 
+        val carriedAt = moving?.let { indexInRow(it.rowId, it.tileId) }
+        LaunchedEffect(carriedAt) {
+            val carried = moving ?: return@LaunchedEffect
+            val at = carriedAt ?: return@LaunchedEffect
+            if (at < 0 || !carried.moved) return@LaunchedEffect
+            // The row follows the app it is carrying, and focus stays on it.
+            state.focusedTileIndex = at
+            state.rowListState(carried.rowId).scrollToItem(at)
+            state.rowRequester(carried.rowId, at).requestWhenReady(6)
+        }
+
         // The menu draws over Search or All apps when it opened from one of their tiles.
         Presence(menu) { ov, visibleState ->
             val pkg = ov.tile.id.removePrefix("app:")
@@ -1222,6 +1265,17 @@ fun HomeScreen(
                         val at = indexInRow(ov.rowId, ov.tile.id)
                         if (at >= 0) core.command(moveTo(at + 1))
                     },
+                    // Only over the home itself: Search and All apps have no row to carry it along.
+                    onMove = if (ov.under != Overlay.None) null else {
+                        {
+                            val at = indexInRow(ov.rowId, ov.tile.id)
+                            if (at >= 0) {
+                                moving = Moving(ov.rowId, ov.tile.id, pkg, at)
+                                say(R.string.home_screen_moving)
+                            }
+                        }
+                    },
+                    onMoveFirst = { core.command(moveTo(0)) },
                     onPinStage = { core.command(LayoutCommand.PinToStage(ov.tile.id)); say(R.string.home_screen_pinned_stage) },
                     onUnpinStage = { core.command(LayoutCommand.UnpinFromStage(ov.tile.id)); say(R.string.home_screen_unpinned_stage) },
                     onAppInfo = { perform("info:${ov.tile.id}", ov.tile.title) },
@@ -2191,4 +2245,10 @@ private fun StageSlot(
         onBandFocused = onBandFocused,
         onStart = onStart,
     )
+}
+
+/** An app being carried along its row: where it was picked up from, and whether OK or Back has gone down since. */
+private class Moving(val rowId: String, val tileId: String, val pkg: String, val from: Int) {
+    var pressed = false
+    var moved = false
 }

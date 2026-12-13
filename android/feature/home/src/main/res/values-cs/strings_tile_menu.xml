@@ -7,6 +7,8 @@
     <string name="tile_menu_uninstall">Odinstalovat</string>
     <string name="tile_menu_move_left">Posunout doleva</string>
     <string name="tile_menu_move_right">Posunout doprava</string>
+    <string name="tile_menu_move">Přesunout</string>
+    <string name="tile_menu_move_first">Na začátek</string>
     <string name="tile_menu_adjust">Upravit</string>
     <string name="tile_menu_pin_app">Připnout na začátek řady Vaše aplikace</string>
     <string name="tile_menu_pin_app_detail">Zůstane před nedávnými aplikacemi</string>

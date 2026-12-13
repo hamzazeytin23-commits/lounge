@@ -10,6 +10,7 @@
     <string name="home_screen_row_hidden">Rangée masquée : %1$s. Pour la réafficher : Paramètres, Rangées</string>
     <string name="home_screen_row_hidden_unnamed">Rangée masquée. Pour la réafficher : Paramètres, Rangées</string>
     <string name="home_screen_pinned_app">Épinglé en tête de Vos applis</string>
+    <string name="home_screen_moving">Gauche et droite pour déplacer, OK pour poser</string>
     <string name="home_screen_unpinned_app">Désépinglé de Vos applis</string>
     <string name="home_screen_pinned_stage">Épinglé sur la Scène</string>
     <string name="home_screen_unpinned_stage">Désépinglé de la Scène</string>

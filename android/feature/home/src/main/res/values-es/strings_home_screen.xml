@@ -10,6 +10,7 @@
     <string name="home_screen_row_hidden">Fila «%1$s» oculta. Se recupera en Ajustes, Filas</string>
     <string name="home_screen_row_hidden_unnamed">Fila oculta. Se recupera en Ajustes, Filas</string>
     <string name="home_screen_pinned_app">Fijada al principio de Tus apps</string>
+    <string name="home_screen_moving">Mueve con izquierda y derecha, OK para soltar</string>
     <string name="home_screen_unpinned_app">Desfijada de Tus apps</string>
     <string name="home_screen_pinned_stage">Fijado en el Escenario</string>
     <string name="home_screen_unpinned_stage">Desfijado del Escenario</string>

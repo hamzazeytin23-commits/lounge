@@ -7,6 +7,8 @@
     <string name="tile_menu_uninstall">I-uninstall</string>
     <string name="tile_menu_move_left">Ilipat pakaliwa</string>
     <string name="tile_menu_move_right">Ilipat pakanan</string>
+    <string name="tile_menu_move">Ilipat</string>
+    <string name="tile_menu_move_first">Ilipat sa simula</string>
     <string name="tile_menu_adjust">Ayusin</string>
     <string name="tile_menu_pin_app">I-pin sa unahan ng Iyong mga app</string>
     <string name="tile_menu_pin_app_detail">Nananatili sa unahan ng mga kamakailang app</string>

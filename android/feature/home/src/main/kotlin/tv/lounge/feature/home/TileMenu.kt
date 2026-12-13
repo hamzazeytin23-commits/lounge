@@ -191,6 +191,25 @@ object PinWords {
     @StringRes val HIDE_ROW_DETAIL = R.string.tile_menu_hide_row_detail
 }
 
+/** The ways to move an app along its row: picked up and carried, or a step at a time where it cannot be. */
+private fun moveItems(
+    items: MutableList<MenuItem>,
+    canMoveLeft: Boolean,
+    canMoveRight: Boolean,
+    onMoveLeft: () -> Unit,
+    onMoveRight: () -> Unit,
+    onMove: (() -> Unit)?,
+    onMoveFirst: () -> Unit,
+) {
+    if (onMove != null) {
+        if (canMoveLeft || canMoveRight) items += MenuItem(R.string.tile_menu_move, LoungeIcons.Move, onSelect = onMove)
+        if (canMoveLeft) items += MenuItem(R.string.tile_menu_move_first, LoungeIcons.Move, onSelect = onMoveFirst)
+    } else {
+        if (canMoveLeft) items += MenuItem(R.string.tile_menu_move_left, LoungeIcons.Move, onSelect = onMoveLeft)
+        if (canMoveRight) items += MenuItem(R.string.tile_menu_move_right, LoungeIcons.Move, onSelect = onMoveRight)
+    }
+}
+
 /**
  * Menu items for a tile, by what it is and where it sits. [rowTitle] names the home row the tile
  * sits in, and is null for the Stage and for search results. An app hidden from every row offers
@@ -227,6 +246,9 @@ fun menuItemsFor(
     onGroups: () -> Unit = {},
     onRename: () -> Unit = {},
     onRemoveFromGroup: () -> Unit = {},
+    /** Picks the app up, for Left and Right to carry it. Null where it cannot be carried. */
+    onMove: (() -> Unit)? = null,
+    onMoveFirst: () -> Unit = {},
     onEditGroup: () -> Unit = {},
     onMarkWatched: () -> Unit = {},
 ): List<MenuItem> {
@@ -247,8 +269,7 @@ fun menuItemsFor(
     }
     if (isApp && rowId == "apps") {
         if (isPinned) {
-            if (canMoveLeft) items += MenuItem(R.string.tile_menu_move_left, LoungeIcons.Move, onSelect = onMoveLeft)
-            if (canMoveRight) items += MenuItem(R.string.tile_menu_move_right, LoungeIcons.Move, onSelect = onMoveRight)
+            moveItems(items, canMoveLeft, canMoveRight, onMoveLeft, onMoveRight, onMove, onMoveFirst)
             items += MenuItem(PinWords.UNPIN_APP, LoungeIcons.Pin, detail = PinWords.UNPIN_APP_DETAIL, onSelect = onUnpin)
         } else {
             items += MenuItem(PinWords.PIN_APP, LoungeIcons.Pin, detail = PinWords.PIN_APP_DETAIL, onSelect = onPin)
@@ -260,8 +281,7 @@ fun menuItemsFor(
             MenuItem(PinWords.PIN_APP, LoungeIcons.Pin, detail = PinWords.PIN_APP_DETAIL, onSelect = onPin)
         }
     } else if (isApp && groupName != null) {
-        if (canMoveLeft) items += MenuItem(R.string.tile_menu_move_left, LoungeIcons.Move, onSelect = onMoveLeft)
-        if (canMoveRight) items += MenuItem(R.string.tile_menu_move_right, LoungeIcons.Move, onSelect = onMoveRight)
+        moveItems(items, canMoveLeft, canMoveRight, onMoveLeft, onMoveRight, onMove, onMoveFirst)
         items += MenuItem(R.string.tile_menu_remove_from_group, LoungeIcons.Apps, named = groupName, onSelect = onRemoveFromGroup)
     }
     // What a control's one press does not reach is a sheet away, and comes first.

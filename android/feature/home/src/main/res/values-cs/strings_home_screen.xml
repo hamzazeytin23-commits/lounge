@@ -10,6 +10,7 @@
     <string name="home_screen_row_hidden">Řada %1$s je skrytá. Vrátíte ji v Nastavení, Řady</string>
     <string name="home_screen_row_hidden_unnamed">Řada je skrytá. Vrátíte ji v Nastavení, Řady</string>
     <string name="home_screen_pinned_app">Připnuto na začátek řady Vaše aplikace</string>
+    <string name="home_screen_moving">Přesouvejte vlevo a vpravo, OK pro položení</string>
     <string name="home_screen_unpinned_app">Odepnuto z řady Vaše aplikace</string>
     <string name="home_screen_pinned_stage">Připnuto na Pódium</string>
     <string name="home_screen_unpinned_stage">Odepnuto z Pódia</string>

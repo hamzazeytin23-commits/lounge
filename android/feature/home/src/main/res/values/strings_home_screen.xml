@@ -18,6 +18,7 @@
     <string name="home_screen_row_hidden">%1$s hidden. Settings, Rows brings it back</string>
     <string name="home_screen_row_hidden_unnamed">Row hidden. Settings, Rows brings it back</string>
     <string name="home_screen_pinned_app">Pinned to the front of Your apps</string>
+    <string name="home_screen_moving">Left and right to move, OK to drop</string>
     <string name="home_screen_unpinned_app">Unpinned from Your apps</string>
     <string name="home_screen_pinned_stage">Pinned to the Stage</string>
     <string name="home_screen_unpinned_stage">Unpinned from the Stage</string>

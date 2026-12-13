@@ -7,6 +7,8 @@
     <string name="tile_menu_uninstall">Dezinstalați</string>
     <string name="tile_menu_move_left">Mutați la stânga</string>
     <string name="tile_menu_move_right">Mutați la dreapta</string>
+    <string name="tile_menu_move">Mută</string>
+    <string name="tile_menu_move_first">Mută la început</string>
     <string name="tile_menu_adjust">Reglați</string>
     <string name="tile_menu_pin_app">Fixați la începutul rândului Aplicațiile dvs.</string>
     <string name="tile_menu_pin_app_detail">Rămâne înaintea aplicațiilor recente</string>

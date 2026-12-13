@@ -10,6 +10,7 @@
     <string name="home_screen_row_hidden">%1$s verborgen. Terughalen kan via Instellingen, Rijen</string>
     <string name="home_screen_row_hidden_unnamed">Rij verborgen. Terughalen kan via Instellingen, Rijen</string>
     <string name="home_screen_pinned_app">Vooraan in Je apps vastgemaakt</string>
+    <string name="home_screen_moving">Links en rechts om te verplaatsen, OK om neer te zetten</string>
     <string name="home_screen_unpinned_app">Losgemaakt uit Je apps</string>
     <string name="home_screen_pinned_stage">Op het Podium vastgemaakt</string>
     <string name="home_screen_unpinned_stage">Van het Podium losgemaakt</string>

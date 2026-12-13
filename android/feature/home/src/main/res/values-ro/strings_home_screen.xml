@@ -10,6 +10,7 @@
     <string name="home_screen_row_hidden">%1$s a fost ascuns. Setări, Rânduri îl readuce</string>
     <string name="home_screen_row_hidden_unnamed">Rând ascuns. Setări, Rânduri îl readuce</string>
     <string name="home_screen_pinned_app">Fixat la începutul rândului Aplicațiile dvs.</string>
+    <string name="home_screen_moving">Mută cu stânga și dreapta, OK pentru a lăsa</string>
     <string name="home_screen_unpinned_app">Nu mai este fixat în Aplicațiile dvs.</string>
     <string name="home_screen_pinned_stage">Fixat în Vitrină</string>
     <string name="home_screen_unpinned_stage">Nu mai este fixat în Vitrină</string>

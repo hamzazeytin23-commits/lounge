@@ -8,6 +8,8 @@
     <string name="tile_menu_uninstall">Eltávolítás</string>
     <string name="tile_menu_move_left">Mozgatás balra</string>
     <string name="tile_menu_move_right">Mozgatás jobbra</string>
+    <string name="tile_menu_move">Áthelyezés</string>
+    <string name="tile_menu_move_first">Az elejére</string>
     <string name="tile_menu_adjust">Beállítás</string>
     <string name="tile_menu_pin_app">Kitűzés az Alkalmazásaid sor elejére</string>
     <string name="tile_menu_pin_app_detail">A legutóbbi alkalmazások előtt marad</string>

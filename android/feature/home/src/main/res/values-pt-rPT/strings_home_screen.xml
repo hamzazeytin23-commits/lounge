@@ -10,6 +10,7 @@
     <string name="home_screen_row_hidden">Linha «%1$s» oculta. Para repor: Definições, Linhas</string>
     <string name="home_screen_row_hidden_unnamed">Linha oculta. Para repor: Definições, Linhas</string>
     <string name="home_screen_pinned_app">Fixada no início de As suas apps</string>
+    <string name="home_screen_moving">Esquerda e direita para mover, OK para largar</string>
     <string name="home_screen_unpinned_app">Desafixada de As suas apps</string>
     <string name="home_screen_pinned_stage">Fixado no Palco</string>
     <string name="home_screen_unpinned_stage">Desafixado do Palco</string>

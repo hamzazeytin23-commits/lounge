@@ -12,6 +12,7 @@
     <string name="home_screen_row_hidden">%1$s elrejtve. A Beállítások, Sorok helyen visszahozhatod</string>
     <string name="home_screen_row_hidden_unnamed">Sor elrejtve. A Beállítások, Sorok helyen visszahozhatod</string>
     <string name="home_screen_pinned_app">Kitűzve az Alkalmazásaid sor elejére</string>
+    <string name="home_screen_moving">Balra és jobbra mozgatás, OK a letételhez</string>
     <string name="home_screen_unpinned_app">Levéve az Alkalmazásaid sorból</string>
     <string name="home_screen_pinned_stage">Kitűzve a Színpadra</string>
     <string name="home_screen_unpinned_stage">Levéve a Színpadról</string>

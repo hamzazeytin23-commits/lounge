@@ -12,6 +12,7 @@
     <string name="home_screen_row_hidden">%1$s gizlendi. Ayarlar > Sıralar ile geri getirebilirsiniz</string>
     <string name="home_screen_row_hidden_unnamed">Sıra gizlendi. Ayarlar > Sıralar ile geri getirebilirsiniz</string>
     <string name="home_screen_pinned_app">Uygulamalarınız sırasının başına sabitlendi</string>
+    <string name="home_screen_moving">Sağ ve sol ile taşı, OK ile bırak</string>
     <string name="home_screen_unpinned_app">Uygulamalarınız sırasındaki sabitleme kaldırıldı</string>
     <string name="home_screen_pinned_stage">Vitrine sabitlendi</string>
     <string name="home_screen_unpinned_stage">Vitrindeki sabitleme kaldırıldı</string>

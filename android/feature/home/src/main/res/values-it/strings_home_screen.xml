@@ -10,6 +10,7 @@
     <string name="home_screen_row_hidden">Riga nascosta: %1$s. Per riaverla: Impostazioni, Righe</string>
     <string name="home_screen_row_hidden_unnamed">Riga nascosta. Per riaverla: Impostazioni, Righe</string>
     <string name="home_screen_pinned_app">Fissata in cima a Le tue app</string>
+    <string name="home_screen_moving">Sposta con sinistra e destra, OK per posare</string>
     <string name="home_screen_unpinned_app">Staccata da Le tue app</string>
     <string name="home_screen_pinned_stage">Fissato sul Palco</string>
     <string name="home_screen_unpinned_stage">Staccato dal Palco</string>

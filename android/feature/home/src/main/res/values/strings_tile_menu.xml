@@ -12,6 +12,8 @@
     <!-- Move a pinned app one place along Your apps. -->
     <string name="tile_menu_move_left">Move left</string>
     <string name="tile_menu_move_right">Move right</string>
+    <string name="tile_menu_move">Move</string>
+    <string name="tile_menu_move_first">Move to the start</string>
     <!-- Opens the sheet where a control, such as a lamp or a thermostat, is set more finely. -->
     <string name="tile_menu_adjust">Adjust</string>
     <string name="tile_menu_pin_app">Pin to the front of Your apps</string>

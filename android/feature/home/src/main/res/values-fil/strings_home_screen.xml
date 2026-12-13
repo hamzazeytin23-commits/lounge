@@ -10,6 +10,7 @@
     <string name="home_screen_row_hidden">Nakatago ang %1$s. Ibinabalik ito ng Mga Setting, Mga hilera</string>
     <string name="home_screen_row_hidden_unnamed">Nakatago ang hilera. Ibinabalik ito ng Mga Setting, Mga hilera</string>
     <string name="home_screen_pinned_app">Naka-pin sa unahan ng Iyong mga app</string>
+    <string name="home_screen_moving">Kaliwa at kanan para ilipat, OK para ibaba</string>
     <string name="home_screen_unpinned_app">Na-unpin mula sa Iyong mga app</string>
     <string name="home_screen_pinned_stage">Naka-pin sa Entablado</string>
     <string name="home_screen_unpinned_stage">Na-unpin mula sa Entablado</string>
